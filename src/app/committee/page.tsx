@@ -97,15 +97,6 @@ const BMC = [
     },
 
     {
-        name: "Krushna Bankar",
-        post: "Auditor",
-        mail: "bankarkl23.comp@coeptech.ac.in",
-        img_path: "auditor.jpg",
-        linkedin: "https://www.linkedin.com/in/krushna-bankar-893a57281?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-        
-    },
-
-    {
         name: "Prem Dupargude",
         post: "kayaking and Canoeing Secretary",
         mail: "dupargudepb23.meta@coeptech.ac.in",
@@ -126,14 +117,14 @@ const BMC = [
         mail: "tejasvp23.meta@coeptech.ac.in",
         img_path: "rowing_secretary.jpg",
     },
-    // {
-    //     name: "Sarthak Vikhe",
-    //     post: "Jalmaitri Secretary ",
-    //     mail: "vikhesd22.mech@coeptech.ac.in",
-    //     img_path: "Jalmaitri_sec.jpeg",
-    //     linkedin: "https://www.linkedin.com/in/sarthak-vikhe-5b006b26b?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
-    //     instagram: "https://www.instagram.com/sarthak_vikhe_patil?igsh=aWJ2eDJyaGFtY3Uz",
-    // },
+    {
+        name: "Yash Ekhande",
+        post: "Jalmaitri Secretary ",
+        mail: "ekhandeys23.comp@coeptech.ac.in",
+        img_path: "JM_sec.png",
+        linkedin: "https://www.linkedin.com/in/yash-ekhande-84296827b?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
+        instagram: "https://www.instagram.com/ekhandeyashh?jplx=MTVsdmN4ZzB4aHM4cA%3D%3D&utm_source=qr",
+    },
     {
         name: "Adarsh Choudhury",
         post: "Telematches Secretary",
