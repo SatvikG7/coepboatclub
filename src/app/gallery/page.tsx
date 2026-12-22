@@ -37,7 +37,6 @@ const galleryData: GalleryAlbum[] = [
         images: [
             "/assets/98_regatta/98th_25.JPG",
             "/assets/98_regatta/98th_20.JPG",
-            "/assets/98_regatta/98th_2.JPG",
             "/assets/98_regatta/98th_5.JPG",
             "/assets/98_regatta/98th_1.JPG",
             "/assets/98_regatta/98th_14.JPG",
@@ -103,12 +102,12 @@ const galleryData: GalleryAlbum[] = [
         title: "Moonlight Punting",
         group: "Events",
         images: [
-            "/assets/moonlight_punting/boat1.jpg",
+            "/assets/moonlight_punting/boat1.JPG",
             "/assets/moonlight_punting/moon.jpg",
             "/assets/moonlight_punting/punts.jpg",
             "/assets/moonlight_punting/moonlight.jpg",
             "/assets/moonlight_punting/moonlight_punting_1.jpg",
-            "/assets/moonlight_punting/child.jpg",
+            "/assets/moonlight_punting/child.JPG",
             "/assets/moonlight_punting/moonlight_punting_2.jpg",
         ],
     },

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
     AnimatePresence,
@@ -10,7 +11,7 @@ import {
     useScroll,
 } from "motion/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
-import { Anchor, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/components/theme-provider";
 import { useRegattaTransition } from "@/components/regatta-transition";
@@ -78,11 +79,18 @@ export default function Navbar() {
                         className="flex items-center gap-2.5 pl-1 pr-2 group"
                     >
                         <motion.span
-                            whileHover={{ rotate: 12, scale: 1.08 }}
+                            whileHover={{ rotate: 8, scale: 1.08 }}
                             transition={FORGE_SPRING}
-                            className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-orange-600 text-slate-950 shadow-md shadow-amber-500/25"
+                            className="flex h-9 w-9 items-center justify-center rounded-full overflow-hidden ring-2 ring-amber-400/70 shadow-md shadow-amber-500/25"
                         >
-                            <Anchor className="w-4 h-4" />
+                            <Image
+                                src="/bclogo-full.jpg"
+                                alt="COEP Boat Club Logo"
+                                width={36}
+                                height={36}
+                                className="h-full w-full object-cover"
+                                unoptimized
+                            />
                         </motion.span>
                         <div className="leading-none">
                             <p

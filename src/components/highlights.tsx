@@ -13,7 +13,7 @@ export function Highlights() {
         <div className="w-full h-full max-w-7xl mx-auto">
             <ForgeHeading
                 title="Highlights"
-                subtitle="98th Regatta & Milestones"
+                subtitle="99th Regatta & Milestones"
                 align="left"
                 className="px-2 mb-2"
             />
@@ -40,11 +40,6 @@ const events = {
             />
             <img
                 src="/assets/98_regatta/98th_1.JPG"
-                alt="98th Regatta"
-                className="object-cover mx-auto mb-2 md:w-2/3 rounded-3xl"
-            />
-            <img
-                src="/assets/98_regatta/98th_2.JPG"
                 alt="98th Regatta"
                 className="object-cover mx-auto mb-2 md:w-2/3 rounded-3xl"
             />

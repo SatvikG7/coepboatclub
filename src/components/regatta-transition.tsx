@@ -218,7 +218,7 @@ function LightTunnelOverlay() {
                     Forge In Legacy • Entering Portal
                 </p>
                 <p className="font-serif text-xl md:text-2xl font-bold text-white mt-0.5">
-                    98th COEP Regatta
+                    99th COEP Regatta
                 </p>
             </motion.div>
         </motion.div>

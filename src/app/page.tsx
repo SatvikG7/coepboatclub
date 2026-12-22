@@ -120,7 +120,7 @@ export default function Home() {
                         className="inline-flex items-center gap-2 px-4 py-1.5 mb-6 rounded-full bg-black/50 border border-amber-400/40 backdrop-blur-md text-amber-300 text-xs md:text-sm font-semibold uppercase tracking-[0.26em]"
                     >
                         <Flame className="w-3.5 h-3.5 text-amber-400" />
-                        <span>98th Regatta • Forge In Legacy</span>
+                        <span>99th Regatta • Forge In Legacy</span>
                     </motion.div>
 
                     <h1 className="font-serif text-4xl sm:text-6xl md:text-8xl font-bold text-white tracking-tight leading-[1.05] drop-shadow-[0_6px_24px_rgba(0,0,0,0.8)]">
@@ -161,7 +161,7 @@ export default function Home() {
                                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 border border-white/25 backdrop-blur-md text-white font-semibold text-sm md:text-base hover:bg-white/20 transition"
                             >
                                 <Waves className="w-4 h-4 text-amber-300" />
-                                <span>98th Regatta Portal</span>
+                                <span>99th Regatta Portal</span>
                             </a>
                         </Magnet>
                     </div>
@@ -196,7 +196,7 @@ export default function Home() {
                 items={[
                     "Forge In Legacy",
                     "Since 1928",
-                    "98th Regatta",
+                    "99th Regatta",
                     "Mula River",
                     "Rowing",
                     "Kayaking",
@@ -238,7 +238,7 @@ export default function Home() {
                             </SpotlightCard>
                             <SpotlightCard className="p-4 text-center">
                                 <p className="font-serif text-3xl font-bold text-amber-700 dark:text-amber-400">
-                                    <CountUp target={98} suffix="th" />
+                                    <CountUp target={99} suffix="th" />
                                 </p>
                                 <p className="mt-1 text-xs uppercase tracking-widest text-slate-600 dark:text-slate-400">
                                     Regatta Edition
