@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
+import {
+    ForgeHeading,
+    ForgeStagger,
+    ForgeStaggerItem,
+    SpotlightCard,
+    TiltedCard,
+} from "@/components/forge-motion";
 
 // 🏅 Type Definitions
 interface Competition {
@@ -173,14 +180,14 @@ const CompetitionDetails: React.FC<{ comp: Competition }> = ({ comp }) => (
     initial={{ opacity: 0, y: -10 }}
     animate={{ opacity: 1, y: 0 }}
     exit={{ opacity: 0, y: -10 }}
-    className="mt-6 p-6 bg-indigo-50 rounded-2xl shadow-inner w-full"
+    className="mt-6 p-6 bg-amber-500/5 dark:bg-slate-900/70 border border-amber-900/15 dark:border-amber-500/20 rounded-2xl shadow-inner w-full"
   >
-    <p className="text-gray-700 mb-2">
-      <span className="font-semibold text-indigo-700">Participants:</span>{" "}
+    <p className="text-slate-700 dark:text-slate-300 mb-2">
+      <span className="font-semibold text-amber-700 dark:text-amber-400">Participants:</span>{" "}
       {comp.participants}
     </p>
-    <p className="text-gray-700 mb-4">
-      <span className="font-semibold text-indigo-700">Achievements:</span>{" "}
+    <p className="text-slate-700 dark:text-slate-300 mb-4">
+      <span className="font-semibold text-amber-700 dark:text-amber-400">Achievements:</span>{" "}
       {comp.achievements}
     </p>
     <div className="flex flex-wrap justify-center">
@@ -225,107 +232,106 @@ export default function Sports() {
   };
 
   return (
-    <div className="w-full min-h-screen bg-gradient-to-b from-gray-100 to-indigo-50 pb-20">
-      {/* TITLE */}
-      <h1 className="p-2 mx-auto font-serif text-4xl font-bold text-center text-indigo-700 md:text-5xl mt-6">
-        🚣‍♀️ COEP Boat Club Sports & Competitions
-      </h1>
+    <div className="w-full min-h-screen py-14 px-4">
+      <div className="max-w-7xl mx-auto">
+        <ForgeHeading
+          title="COEP Boat Club Sports & Competitions"
+          subtitle="Disciplines & Championships"
+        />
 
-      {/* SPORTS SECTION */}
-      <div className="flex flex-row flex-wrap items-center justify-center gap-6 mb-20 mt-8">
-        {games.map((game, index) => (
-          <div
-            key={index}
-            className="p-3 transition duration-300 bg-indigo-400 rounded-lg shadow-md hover:shadow-2xl hover:scale-105"
-          >
-            <a href={`sports/${game.name.toLowerCase().replace(/\s+/g, "-")}`}>
-              <div className="relative overflow-hidden transition duration-300 rounded-lg shadow-lg group">
-                <img
-                  src={game.image}
-                  alt={game.name}
-                  className="object-cover w-80 h-60 transition-transform duration-300 transform group-hover:scale-110 rounded-lg"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60"></div>
-                <div className="absolute bottom-0 left-0 right-0 p-2 text-lg font-semibold text-center text-white bg-black bg-opacity-50 group-hover:bg-indigo-600 group-hover:bg-opacity-70 transition">
-                  {game.name}
-                </div>
-              </div>
-            </a>
-          </div>
-        ))}
-      </div>
-
-      {/* DIVIDER */}
-      <div className="h-1 mx-auto my-12 rounded-full w-2/3 bg-gradient-to-r from-indigo-400 to-indigo-700"></div>
-
-      {/* 🏆 YEAR-WISE COMPETITIONS SECTION */}
-      <section className="w-full px-4 md:px-8">
-        <h2 className="mb-6 text-3xl font-bold text-center text-indigo-700">
-          🏆 Year-wise Competitions & Achievements
-        </h2>
-
-        <div className="relative w-full max-w-6xl mx-auto">
-          {/* Timeline Line */}
-          <div className="absolute left-1/2 transform -translate-x-1/2 w-1 bg-indigo-300 h-full rounded-full"></div>
-
-          {Object.entries(yearwiseCompetitions).map(([year, comps], yIndex) => (
-            <div key={year} className="relative mb-20">
-              {/* YEAR LABEL */}
-              <div
-                className={`flex items-center justify-center mb-8 ${
-                  yIndex % 2 === 0 ? "flex-row" : "flex-row-reverse"
-                }`}
-              >
-                <div className="bg-indigo-600 text-white px-6 py-2 rounded-full text-xl font-semibold shadow-lg">
-                  {year}
-                </div>
-              </div>
-
-              {/* COMPETITIONS CARDS */}
-              <div
-                className={`flex flex-col items-${
-                  yIndex % 2 === 0 ? "start" : "end"
-                } gap-6`}
-              >
-                {comps.map((comp, i) => {
-                  const isOpen =
-                    selected.year === year && selected.comp === comp.name;
-                  return (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.4 }}
-                      className={`relative bg-white border border-indigo-200 p-5 rounded-2xl shadow-md cursor-pointer hover:shadow-xl hover:scale-[1.02] transition ${
-                        isOpen ? "w-full" : "w-full md:w-2/3"
-                      }`}
-                      onClick={() => toggleCompetition(year, comp.name)}
-                    >
-                      <h3 className="text-xl font-bold text-indigo-700 text-center">
-                        {comp.name}
-                      </h3>
-
-                      <p className="text-gray-600 text-center mt-1">
-                        {comp.achievements.slice(0, 60)}...
-                      </p>
-
-                      <AnimatePresence>
-                        {isOpen && <CompetitionDetails comp={comp} />}
-                      </AnimatePresence>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
+        {/* SPORTS SECTION */}
+        <ForgeStagger className="flex flex-row flex-wrap items-center justify-center gap-6 mb-20 mt-4">
+          {games.map((game, index) => (
+            <ForgeStaggerItem key={index}>
+              <TiltedCard maxTilt={7}>
+                <a href={`sports/${game.name.toLowerCase().replace(/\s+/g, "-")}`}>
+                  <SpotlightCard className="p-2.5 group">
+                    <div className="relative overflow-hidden rounded-xl">
+                      <img
+                        src={game.image}
+                        alt={game.name}
+                        className="object-cover w-72 sm:w-80 h-60 transition-transform duration-500 group-hover:scale-110 rounded-xl"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                      <div className="absolute bottom-0 left-0 right-0 p-4 font-serif text-xl font-bold text-white flex items-center justify-between">
+                        <span>{game.name}</span>
+                        <span className="text-xs uppercase tracking-widest text-amber-300">
+                          Explore →
+                        </span>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </a>
+              </TiltedCard>
+            </ForgeStaggerItem>
           ))}
-        </div>
-      </section>
+        </ForgeStagger>
 
-      {/* FOOTER */}
-      <footer className="mt-16 text-sm text-center text-gray-500">
-        © 2025 Boat Club, COEP Technological University
-      </footer>
+        {/* DIVIDER */}
+        <div className="h-[2px] mx-auto my-12 rounded-full w-2/3 bg-gradient-to-r from-transparent via-amber-500/60 to-transparent" />
+
+        {/* YEAR-WISE COMPETITIONS SECTION */}
+        <section className="w-full px-2 md:px-6">
+          <ForgeHeading
+            title="Year-wise Competitions & Achievements"
+            subtitle="Legacy of Victory"
+          />
+
+          <div className="relative w-full max-w-6xl mx-auto">
+            {/* Timeline Line */}
+            <div className="hidden md:block absolute left-1/2 transform -translate-x-1/2 w-[2px] bg-gradient-to-b from-amber-500 via-amber-400/50 to-transparent h-full rounded-full" />
+
+            {Object.entries(yearwiseCompetitions).map(([year, comps], yIndex) => (
+              <div key={year} className="relative mb-16">
+                {/* YEAR LABEL */}
+                <div className="flex items-center justify-center mb-8">
+                  <div className="bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 px-7 py-2 rounded-full text-xl font-serif font-bold shadow-lg shadow-amber-500/20 z-10">
+                    {year}
+                  </div>
+                </div>
+
+                {/* COMPETITIONS CARDS */}
+                <div
+                  className={`flex flex-col ${
+                    yIndex % 2 === 0 ? "md:items-start" : "md:items-end"
+                  } gap-6`}
+                >
+                  {comps.map((comp, i) => {
+                    const isOpen =
+                      selected.year === year && selected.comp === comp.name;
+                    return (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, y: 24 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.15 }}
+                        transition={{ duration: 0.45 }}
+                        className={isOpen ? "w-full" : "w-full md:w-2/3"}
+                      >
+                        <SpotlightCard className="p-6 cursor-pointer">
+                          <div onClick={() => toggleCompetition(year, comp.name)}>
+                            <h3 className="font-serif text-xl font-bold text-slate-900 dark:text-white text-center">
+                              {comp.name}
+                            </h3>
+
+                            <p className="text-amber-700 dark:text-amber-400 text-sm font-medium text-center mt-1.5">
+                              {comp.achievements}
+                            </p>
+
+                            <AnimatePresence>
+                              {isOpen && <CompetitionDetails comp={comp} />}
+                            </AnimatePresence>
+                          </div>
+                        </SpotlightCard>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

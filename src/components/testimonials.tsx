@@ -131,13 +131,13 @@ export const AnimatedTestimonials = ({
                             ease: "easeInOut",
                         }}
                     >
-                        <h3 className="text-2xl font-bold text-black">
+                        <h3 className="font-serif text-2xl md:text-3xl font-bold text-slate-900 dark:text-white">
                             {testimonials[active].name}
                         </h3>
-                        <p className="text-gray-500 text-md ">
+                        <p className="text-sm font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-400 mt-1">
                             {testimonials[active].designation}
                         </p>
-                        <motion.p className="mt-4 text-lg text-gray-700 md:mt-8">
+                        <motion.p className="mt-4 text-lg text-slate-700 dark:text-slate-300 md:mt-8 leading-relaxed">
                             {testimonials[active].quote
                                 .split(" ")
                                 .map((word, index) => (
@@ -168,15 +168,17 @@ export const AnimatedTestimonials = ({
                     <div className="flex gap-4 pt-6 md:pt-12">
                         <button
                             onClick={handlePrev}
-                            className="flex items-center justify-center bg-gray-100 rounded-full h-7 w-7 dark:bg-neutral-800 group/button"
+                            aria-label="Previous testimonial"
+                            className="flex items-center justify-center rounded-full h-9 w-9 border border-amber-900/15 bg-white text-slate-900 hover:bg-amber-400 hover:text-slate-950 dark:border-amber-500/30 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-amber-400 dark:hover:text-slate-950 transition-colors group/button shadow-sm"
                         >
-                            <IconArrowLeft className="w-5 h-5 text-black transition-transform duration-300 dark:text-neutral-400 group-hover/button:rotate-12" />
+                            <IconArrowLeft className="w-5 h-5 transition-transform duration-300 group-hover/button:-translate-x-0.5" />
                         </button>
                         <button
                             onClick={handleNext}
-                            className="flex items-center justify-center bg-gray-100 rounded-full h-7 w-7 dark:bg-neutral-800 group/button"
+                            aria-label="Next testimonial"
+                            className="flex items-center justify-center rounded-full h-9 w-9 border border-amber-900/15 bg-white text-slate-900 hover:bg-amber-400 hover:text-slate-950 dark:border-amber-500/30 dark:bg-slate-900 dark:text-amber-300 dark:hover:bg-amber-400 dark:hover:text-slate-950 transition-colors group/button shadow-sm"
                         >
-                            <IconArrowRight className="w-5 h-5 text-black transition-transform duration-300 dark:text-neutral-400 group-hover/button:-rotate-12" />
+                            <IconArrowRight className="w-5 h-5 transition-transform duration-300 group-hover/button:translate-x-0.5" />
                         </button>
                     </div>
                 </div>

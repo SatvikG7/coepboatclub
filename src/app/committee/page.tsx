@@ -1,6 +1,16 @@
 /* eslint-disable @next/next/no-img-element */
+"use client";
+import { motion } from "motion/react";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { IoMail } from "react-icons/io5";
+import {
+    ForgeHeading,
+    ForgeStagger,
+    ForgeStaggerItem,
+    Magnet,
+    SpotlightCard,
+    TiltedCard,
+} from "@/components/forge-motion";
 
 const Faculty = [
     {
@@ -198,98 +208,129 @@ const BMC = [
 
 export default function Committee() {
     return (
-        <div>
-            <div className="flex flex-col items-center justify-center p-8">
-                <h1 className="mb-8 text-3xl text-center underline">
-                    Faculty Advisors for BMC
-                </h1>
-                <div className="flex flex-row flex-wrap gap-6 justify-evenly">
-                    {/* image cards */}
-
-                    {Faculty.map((F, i) => {
-                        return (
-                            <div
-                                key={i}
-                                className="flex flex-col items-center gap-2 bg-gray-300 shadow-md"
-                            >
-                                <img
-                                    loading="lazy"
-                                    className="object-cover rounded-md w-72 h-72 aspect-2"
-                                    src={"/assets/committee/" + F.img_path}
-                                    alt={F.name}
-                                />
-                                <p className="text-xl text-gray-950">
-                                    {F.name}
-                                </p>
-                                <p className="text-lg text-gray-800">
-                                    {F.post}
-                                </p>
-                                <p className="text-gray-600 text-md">
-                                    {F.mail}
-                                </p>
-                            </div>
-                        );
-                    })}
+        <div className="min-h-screen py-14 px-4 sm:px-8">
+            <div className="max-w-7xl mx-auto">
+                <div className="flex flex-col items-center justify-center py-4">
+                    <ForgeHeading
+                        title="Faculty Advisors for BMC"
+                        subtitle="Guidance & Mentorship"
+                    />
+                    <ForgeStagger className="flex flex-row flex-wrap gap-6 justify-center">
+                        {Faculty.map((F, i) => (
+                            <ForgeStaggerItem key={i}>
+                                <TiltedCard maxTilt={6}>
+                                    <SpotlightCard className="group flex flex-col items-center gap-2 pb-5 w-72">
+                                        <div className="w-72 h-72 overflow-hidden">
+                                            <img
+                                                loading="lazy"
+                                                className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+                                                src={
+                                                    "/assets/committee/" +
+                                                    F.img_path
+                                                }
+                                                alt={F.name}
+                                            />
+                                        </div>
+                                        <p className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-2 text-center px-3">
+                                            {F.name}
+                                        </p>
+                                        <p className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400 text-center px-3">
+                                            {F.post}
+                                        </p>
+                                        <p className="text-slate-600 dark:text-slate-400 text-xs text-center px-3 break-all">
+                                            {F.mail}
+                                        </p>
+                                    </SpotlightCard>
+                                </TiltedCard>
+                            </ForgeStaggerItem>
+                        ))}
+                    </ForgeStagger>
                 </div>
-            </div>
 
-            <div className="flex flex-col items-center justify-center p-8">
-                <h1 className="mb-8 text-3xl text-center underline">
-                    Boat Club Managing Committee (BMC) 2026-27
-                </h1>
-                <div className="flex flex-row flex-wrap gap-6 justify-evenly">
-                    {BMC.map((F, i) => {
-                        return (
-                            <div
-                                key={i}
-                                className="flex flex-col items-center gap-2 pb-2 bg-gray-300 shadow-md"
-                            >
-                                <img
-                                    loading="lazy"
-                                    className="object-cover rounded-md w-72 h-72 aspect-2"
-                                    src={"/assets/committee/" + F.img_path}
-                                    alt={F.name}
-                                />
-                                <p className="text-xl text-gray-950">
-                                    {F.name}
-                                </p>
-                                <p className="text-gray-800 text-md">
-                                    {F.post}
-                                </p>
-                                <p className="flex flex-row gap-2 text-gray-600 text-md">
-                                    {/* socials */}
-                                    {F.linkedin && (
-                                        <a href={F.linkedin}>
-                                            <FaLinkedin className="text-2xl text-blue-700" />
-                                        </a>
-                                    )}
-                                    {F.instagram && (
-                                        <a href={F.instagram}>
-                                            <FaInstagram className="text-2xl text-red-700" />
-                                        </a>
-                                    )}
-                                    {F.mail && (
-                                        <a href={"mailto:" + F.mail}>
-                                            <IoMail className="text-2xl text-blue-700" />
-                                        </a>
-                                    )}
-                                    {F.github && (
-                                        <a href={F.github}>
-                                            <FaGithub className="text-2xl text-black" />
-                                        </a>
-                                    )}
-                                </p>
-                            </div>
-                        );
-                    })}
+                <div className="flex flex-col items-center justify-center py-14">
+                    <ForgeHeading
+                        title="Boat Club Managing Committee (BMC) 2026-27"
+                        subtitle="Student Leadership"
+                    />
+                    <ForgeStagger className="flex flex-row flex-wrap gap-6 justify-center">
+                        {BMC.map((F, i) => (
+                            <ForgeStaggerItem key={i}>
+                                <TiltedCard maxTilt={6}>
+                                    <SpotlightCard className="group flex flex-col items-center gap-2 pb-5 w-72">
+                                        <div className="w-72 h-72 overflow-hidden">
+                                            <img
+                                                loading="lazy"
+                                                className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-105"
+                                                src={
+                                                    "/assets/committee/" +
+                                                    F.img_path
+                                                }
+                                                alt={F.name}
+                                            />
+                                        </div>
+                                        <p className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-2 text-center px-3">
+                                            {F.name}
+                                        </p>
+                                        <p className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400 text-center px-3">
+                                            {F.post}
+                                        </p>
+                                        <div className="flex flex-row gap-3 mt-1">
+                                            {F.linkedin && (
+                                                <motion.a
+                                                    whileHover={{ scale: 1.2, y: -2 }}
+                                                    href={F.linkedin}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <FaLinkedin className="text-xl text-blue-600 dark:text-blue-400" />
+                                                </motion.a>
+                                            )}
+                                            {F.instagram && (
+                                                <motion.a
+                                                    whileHover={{ scale: 1.2, y: -2 }}
+                                                    href={F.instagram}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <FaInstagram className="text-xl text-rose-600 dark:text-rose-400" />
+                                                </motion.a>
+                                            )}
+                                            {F.mail && (
+                                                <motion.a
+                                                    whileHover={{ scale: 1.2, y: -2 }}
+                                                    href={"mailto:" + F.mail}
+                                                >
+                                                    <IoMail className="text-xl text-amber-700 dark:text-amber-400" />
+                                                </motion.a>
+                                            )}
+                                            {F.github && (
+                                                <motion.a
+                                                    whileHover={{ scale: 1.2, y: -2 }}
+                                                    href={F.github}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                >
+                                                    <FaGithub className="text-xl text-slate-900 dark:text-white" />
+                                                </motion.a>
+                                            )}
+                                        </div>
+                                    </SpotlightCard>
+                                </TiltedCard>
+                            </ForgeStaggerItem>
+                        ))}
+                    </ForgeStagger>
                 </div>
-            </div>
-            <div className="flex justify-center">
-                <button className="px-4 py-2 mt-2 mb-4 font-bold text-white bg-blue-500 rounded hover:bg-blue-700">
-                    <a href="/previous-committee">
-                        Previous Committee (2025-26)
-                    </a>
-                </button>
+
+                <div className="flex justify-center pb-6">
+                    <Magnet>
+                        <a
+                            href="/previous-committee"
+                            className="inline-block px-7 py-3 font-semibold text-slate-950 bg-gradient-to-r from-amber-400 to-orange-500 rounded-full shadow-lg shadow-amber-500/20 hover:brightness-110 transition"
+                        >
+                            Previous Committee (2025-26)
+                        </a>
+                    </Magnet>
+                </div>
             </div>
         </div>
     );

@@ -3,16 +3,20 @@
 import React from "react";
 import { Carousel, Card } from "@/components/cards-carousel";
 import { InstagramEmbed } from "react-social-media-embed";
+import { ForgeHeading } from "@/components/forge-motion";
 export function Highlights() {
     const cards = data.map((card, index) => (
         <Card key={card.src} card={card} index={index} />
     ));
 
     return (
-        <div className="w-full h-full">
-            <h2 className="p-2 mx-auto font-serif text-3xl font-bold max-w-7xl md:text-5xl text-neutral-800">
-                Highlights
-            </h2>
+        <div className="w-full h-full max-w-7xl mx-auto">
+            <ForgeHeading
+                title="Highlights"
+                subtitle="98th Regatta & Milestones"
+                align="left"
+                className="px-2 mb-2"
+            />
             <Carousel items={cards} />
         </div>
     );
