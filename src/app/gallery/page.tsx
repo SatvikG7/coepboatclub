@@ -203,14 +203,16 @@ export default function Gallery() {
     }, [activeFilter]);
 
     const stepStage = useCallback(
-        (dir: 1 | -1) => {
+        (steps: number) => {
+            if (steps === 0) return;
             const current = dragOffset.get();
             setStageIdx(
                 (prev) =>
-                    (prev + dir + featuredAlbums.length) %
+                    (((prev + steps) % featuredAlbums.length) +
+                        featuredAlbums.length) %
                     featuredAlbums.length
             );
-            dragOffset.jump(current + dir * 270);
+            dragOffset.jump(current + steps * 270);
             animate(dragOffset, 0, {
                 type: "spring",
                 stiffness: 180,
@@ -222,6 +224,7 @@ export default function Gallery() {
     );
 
     const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
         dragOffset.stop();
         didDragRef.current = false;
         pointerRef.current = {
@@ -229,44 +232,53 @@ export default function Gallery() {
             startX: e.clientX,
             startTime: Date.now(),
         };
-        try {
-            e.currentTarget.setPointerCapture(e.pointerId);
-        } catch {
-            // ignore if pointer capture is unavailable
-        }
     };
 
-    const handleStagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-        if (!pointerRef.current.active) return;
-        const dx = e.clientX - pointerRef.current.startX;
-        if (Math.abs(dx) > 6) {
-            didDragRef.current = true;
-        }
-        dragOffset.set(dx);
-    };
+    useEffect(() => {
+        const onPointerMove = (e: PointerEvent) => {
+            if (!pointerRef.current.active) return;
+            const dx = e.clientX - pointerRef.current.startX;
+            if (Math.abs(dx) > 6) {
+                didDragRef.current = true;
+            }
+            dragOffset.set(dx);
+        };
 
-    const handleStagePointerEnd = (e: React.PointerEvent<HTMLDivElement>) => {
-        if (!pointerRef.current.active) return;
-        pointerRef.current.active = false;
-        const dx = e.clientX - pointerRef.current.startX;
-        const dt = Math.max(16, Date.now() - pointerRef.current.startTime);
-        const vx = (dx / dt) * 1000;
+        const onPointerUp = (e: PointerEvent) => {
+            if (!pointerRef.current.active) return;
+            pointerRef.current.active = false;
+            const dx = e.clientX - pointerRef.current.startX;
+            const dt = Math.max(16, Date.now() - pointerRef.current.startTime);
+            const vx = (dx / dt) * 1000;
 
-        if (dx < -45 || vx < -250) {
-            stepStage(1);
-        } else if (dx > 45 || vx > 250) {
-            stepStage(-1);
-        } else {
-            animate(dragOffset, 0, {
-                type: "spring",
-                stiffness: 240,
-                damping: 26,
-            });
-        }
-        setTimeout(() => {
-            didDragRef.current = false;
-        }, 60);
-    };
+            if (dx < -45 || vx < -250) {
+                const steps = Math.max(1, Math.round(Math.abs(dx) / 270));
+                stepStage(steps);
+            } else if (dx > 45 || vx > 250) {
+                const steps = Math.max(1, Math.round(Math.abs(dx) / 270));
+                stepStage(-steps);
+            } else {
+                animate(dragOffset, 0, {
+                    type: "spring",
+                    stiffness: 240,
+                    damping: 26,
+                });
+            }
+
+            setTimeout(() => {
+                didDragRef.current = false;
+            }, 80);
+        };
+
+        window.addEventListener("pointermove", onPointerMove);
+        window.addEventListener("pointerup", onPointerUp);
+        window.addEventListener("pointercancel", onPointerUp);
+        return () => {
+            window.removeEventListener("pointermove", onPointerMove);
+            window.removeEventListener("pointerup", onPointerUp);
+            window.removeEventListener("pointercancel", onPointerUp);
+        };
+    }, [dragOffset, stepStage]);
 
     const stepLightbox = useCallback((dir: 1 | -1) => {
         setLightbox((prev) => {
@@ -302,9 +314,6 @@ export default function Gallery() {
             <section className="relative w-full py-6 md:py-10 overflow-hidden">
                 <div
                     onPointerDown={handleStagePointerDown}
-                    onPointerMove={handleStagePointerMove}
-                    onPointerUp={handleStagePointerEnd}
-                    onPointerCancel={handleStagePointerEnd}
                     className="relative h-[370px] sm:h-[430px] md:h-[470px] flex items-center justify-center cursor-grab active:cursor-grabbing touch-pan-y select-none"
                 >
                     {featuredAlbums.map((album, idx) => {
@@ -330,8 +339,7 @@ export default function Gallery() {
                                             index: 0,
                                         });
                                     } else {
-                                        const steps = offset > 0 ? 1 : -1;
-                                        stepStage(steps);
+                                        stepStage(offset);
                                     }
                                 }}
                             />

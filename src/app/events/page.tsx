@@ -198,7 +198,7 @@ export default function Events() {
                         }}
                         className="font-serif text-4xl md:text-6xl font-bold tracking-tight text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.9)]"
                     >
-                        Yggdrasil of Events
+                        Timeline of the Event
                     </motion.h1>
                     <motion.div
                         initial={{ scaleX: 0 }}

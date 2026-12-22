@@ -13,6 +13,7 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { Anchor, Moon, Sun } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "@/components/theme-provider";
+import { useRegattaTransition } from "@/components/regatta-transition";
 import { FORGE_EASE, FORGE_SPRING } from "@/components/forge-motion";
 
 interface NavigationItem {
@@ -38,6 +39,7 @@ export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const { scrollY } = useScroll();
     const { theme, toggleTheme, mounted } = useTheme();
+    const { launchRegattaTransition } = useRegattaTransition();
 
     useMotionValueEvent(scrollY, "change", (latest) => {
         setScrolled(latest > 24);
@@ -107,6 +109,14 @@ export default function Navbar() {
                                 <a
                                     key={item.name}
                                     href={item.href}
+                                    onClick={(e) => {
+                                        if (
+                                            item.href.startsWith("https://regatta")
+                                        ) {
+                                            e.preventDefault();
+                                            launchRegattaTransition(item.href);
+                                        }
+                                    }}
                                     className={cn(
                                         "relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors whitespace-nowrap",
                                         active
@@ -193,7 +203,19 @@ export default function Navbar() {
                                     <motion.a
                                         key={item.name}
                                         href={item.href}
-                                        onClick={() => setMobileOpen(false)}
+                                        onClick={(e) => {
+                                            setMobileOpen(false);
+                                            if (
+                                                item.href.startsWith(
+                                                    "https://regatta"
+                                                )
+                                            ) {
+                                                e.preventDefault();
+                                                launchRegattaTransition(
+                                                    item.href
+                                                );
+                                            }
+                                        }}
                                         initial={{ opacity: 0, y: 8 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         transition={{

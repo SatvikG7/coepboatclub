@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import { ThemeProvider } from "@/components/theme-provider";
+import { RegattaTransitionProvider } from "@/components/regatta-transition";
 import {
     MotionProvider,
     OarScrollProgress,
@@ -31,10 +32,12 @@ export default function RootLayout({
             <body className="min-h-screen flex flex-col bg-forge-parchment text-slate-900 dark:bg-forge-obsidian dark:text-slate-100 antialiased">
                 <ThemeProvider>
                     <MotionProvider>
-                        <OarScrollProgress />
-                        <Navbar />
-                        <main className="flex-1">{children}</main>
-                        <Footer />
+                        <RegattaTransitionProvider>
+                            <OarScrollProgress />
+                            <Navbar />
+                            <main className="flex-1">{children}</main>
+                            <Footer />
+                        </RegattaTransitionProvider>
                     </MotionProvider>
                 </ThemeProvider>
             </body>

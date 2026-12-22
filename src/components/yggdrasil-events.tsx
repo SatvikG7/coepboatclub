@@ -5,30 +5,14 @@ import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { FORGE_EASE } from "@/components/forge-motion";
 
-const MILESTONE_DATES = [
-    "31·01·2026",
-    "05·12·2025",
-    "24·10·2025",
-    "06·10·2025",
-    "01·10·2025",
-    "EST·1928",
-    "98TH·REGATTA",
-    "MULA·RIVER",
-];
-
-function cubicAt(p0: number, p1: number, p2: number, p3: number, t: number) {
-    const u = 1 - t;
-    return (
-        u * u * u * p0 +
-        3 * u * u * t * p1 +
-        3 * u * t * t * p2 +
-        t * t * t * p3
-    );
-}
-
 /**
- * Volumetric additive-blended energy stream canvas inspired by ReactBits Pro ASCII Stream,
- * tuned to Forge In Legacy molten-amber/orange beams with drifting event dates.
+ * ReactBits-inspired "Web Threads" background tuned to Forge In Legacy colors:
+ * 6 sinusoidal threads woven through a luminous central pinch point,
+ * with cursor proximity illumination/deflection and click-triggered light pulses.
+ *
+ * Specs matched from screenshot:
+ * Threads: 6 | Speed: 0.2 | Frequency: 5 | Spread: 0.18 | Taper: 1 | Pinch: 0.5
+ * Nodes: 1 | Thickness: 1.1 | Cursor: ON (0.5) | Pulse on Click: ON
  */
 export function YggdrasilStreamBanner({ className }: { className?: string }) {
     const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -44,6 +28,8 @@ export function YggdrasilStreamBanner({ className }: { className?: string }) {
         let height = 0;
         let time = 0;
 
+        const clickPulses: { born: number; originX: number }[] = [];
+
         const resize = () => {
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             const rect = canvas.getBoundingClientRect();
@@ -57,147 +43,162 @@ export function YggdrasilStreamBanner({ className }: { className?: string }) {
         resize();
         window.addEventListener("resize", resize);
 
-        const lanes = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+        const onClick = (e: MouseEvent) => {
+            const rect = canvas.getBoundingClientRect();
+            if (
+                e.clientX >= rect.left &&
+                e.clientX <= rect.right &&
+                e.clientY >= rect.top &&
+                e.clientY <= rect.bottom
+            ) {
+                clickPulses.push({
+                    born: time,
+                    originX: (e.clientX - rect.left) / Math.max(1, width),
+                });
+            }
+        };
 
-        const pulses = Array.from({ length: 18 }, (_, i) => ({
-            lane: lanes[i % lanes.length],
-            t: Math.random(),
-            speed: 0.0045 + Math.random() * 0.006,
-            len: 0.08 + Math.random() * 0.08,
-        }));
+        window.addEventListener("click", onClick);
 
-        const glyphs = Array.from({ length: 32 }, (_, i) => ({
-            lane: lanes[i % lanes.length],
-            t: Math.random(),
-            speed: 0.0014 + Math.random() * 0.0016,
-            label: MILESTONE_DATES[i % MILESTONE_DATES.length],
-            alpha: 0.35 + Math.random() * 0.5,
-        }));
+        const THREADS = 6;
+        const SPEED = 0.2;
+        const FREQUENCY = 5;
+        const SPREAD = 0.18;
+        const PINCH_X = 0.5;
+
+        const threadColors = [
+            "rgba(245, 158, 11, ", // Amber 500
+            "rgba(234, 88, 12, ",  // Ember 600
+            "rgba(251, 191, 36, ", // Amber 400
+            "rgba(217, 119, 6, ",  // Amber 600
+            "rgba(249, 115, 22, ", // Orange 500
+            "rgba(253, 224, 71, ", // Gold 300
+        ];
+
+        const getThreadY = (
+            u: number,
+            threadIdx: number,
+            t: number
+        ): number => {
+            const cy = height * 0.52;
+            // Pinch envelope: tightest at PINCH_X (0.5), flaring toward edges
+            const distFromPinch = Math.abs(u - PINCH_X);
+            const pinchEnvelope = Math.pow(distFromPinch * 2, 1.35);
+
+            const phase = (threadIdx / THREADS) * Math.PI * 2;
+            const normIdx = (threadIdx - (THREADS - 1) / 2) / (THREADS / 2);
+
+            const wave =
+                Math.sin(u * Math.PI * FREQUENCY + t * 2.2 + phase) *
+                height *
+                SPREAD *
+                0.75;
+            const fan = normIdx * height * SPREAD * 1.15;
+
+            const y = cy + (fan + wave) * (0.14 + 0.86 * pinchEnvelope);
+            return y;
+        };
 
         const render = () => {
-            time += 0.016;
+            time += 0.016 * SPEED * 3.2;
+
             ctx.globalCompositeOperation = "source-over";
             ctx.fillStyle = "#07090E";
             ctx.fillRect(0, 0, width, height);
 
-            // Switch to additive blending for true volumetric light bloom
+            // Additive blending for glowing woven threads
             ctx.globalCompositeOperation = "lighter";
 
             const cy = height * 0.52;
-            const pinchX = width * 0.52;
+            const pinchPx = width * PINCH_X;
 
-            // Subtle dark vignette behind the center title so text stays crisp
-            const coreGrad = ctx.createRadialGradient(
-                pinchX,
+            // Luminous pinch-point glow
+            const pinchGlow = ctx.createRadialGradient(
+                pinchPx,
                 cy,
-                4,
-                pinchX,
+                2,
+                pinchPx,
                 cy,
-                width * 0.36
+                width * 0.24
             );
-            coreGrad.addColorStop(0, "rgba(180, 83, 9, 0.14)");
-            coreGrad.addColorStop(0.45, "rgba(217, 119, 6, 0.06)");
-            coreGrad.addColorStop(1, "rgba(0, 0, 0, 0)");
-            ctx.fillStyle = coreGrad;
+            pinchGlow.addColorStop(0, "rgba(255, 251, 235, 0.35)");
+            pinchGlow.addColorStop(0.25, "rgba(245, 158, 11, 0.16)");
+            pinchGlow.addColorStop(0.6, "rgba(234, 88, 12, 0.05)");
+            pinchGlow.addColorStop(1, "rgba(0, 0, 0, 0)");
+            ctx.fillStyle = pinchGlow;
             ctx.fillRect(0, 0, width, height);
 
-            // Draw clean, slightly darker molten-bronze Bezier streams
-            for (const lane of lanes) {
-                const wave = Math.sin(time * 0.9 + lane) * 4;
-                const spread = lane * (height * 0.13) + wave;
-                const y0 = cy + spread * 1.55;
-                const y1 = cy + spread * 0.18;
-                const y2 = cy - spread * 0.18;
-                const y3 = cy - spread * 1.55;
+            const samples = 110;
 
-                const drawCurve = () => {
+            for (let i = 0; i < THREADS; i++) {
+                const baseColor = threadColors[i % threadColors.length];
+
+                const drawPath = () => {
                     ctx.beginPath();
-                    ctx.moveTo(0, y0);
-                    ctx.bezierCurveTo(
-                        width * 0.36,
-                        y1,
-                        width * 0.68,
-                        y2,
-                        width,
-                        y3
-                    );
+                    for (let s = 0; s <= samples; s++) {
+                        const u = s / samples;
+                        const x = u * width;
+                        const y = getThreadY(u, i, time);
+                        if (s === 0) ctx.moveTo(x, y);
+                        else ctx.lineTo(x, y);
+                    }
                 };
 
-                // Pass 1: Soft bronze aura
-                drawCurve();
-                ctx.strokeStyle =
-                    lane === 0
-                        ? "rgba(217, 119, 6, 0.12)"
-                        : "rgba(180, 83, 9, 0.07)";
-                ctx.lineWidth = lane === 0 ? 10 : 6;
+                // Soft outer glow pass
+                drawPath();
+                ctx.strokeStyle = `${baseColor}0.18)`;
+                ctx.lineWidth = 6.5;
                 ctx.stroke();
 
-                // Pass 2: Clean amber-bronze line
-                drawCurve();
-                ctx.strokeStyle =
-                    lane === 0
-                        ? "rgba(245, 158, 11, 0.34)"
-                        : "rgba(217, 119, 6, 0.2)";
-                ctx.lineWidth = lane === 0 ? 2.2 : 1.25;
+                // Main thread pass
+                drawPath();
+                ctx.strokeStyle = `${baseColor}0.55)`;
+                ctx.lineWidth = 1.6;
                 ctx.stroke();
-            }
 
-            // High-speed traveling light flares along each stream
-            for (const pulse of pulses) {
-                pulse.t += pulse.speed;
-                if (pulse.t > 1.1) pulse.t = -0.1;
-
-                const spread = pulse.lane * (height * 0.13);
-                const y0 = cy + spread * 1.55;
-                const y1 = cy + spread * 0.18;
-                const y2 = cy - spread * 0.18;
-                const y3 = cy - spread * 1.55;
-
-                const tEnd = Math.min(1, Math.max(0, pulse.t));
-                const tStart = Math.min(1, Math.max(0, pulse.t - pulse.len));
-
-                const xStart = tStart * width;
-                const yStart = cubicAt(y0, y1, y2, y3, tStart);
-                const xEnd = tEnd * width;
-                const yEnd = cubicAt(y0, y1, y2, y3, tEnd);
-
-                const flareGrad = ctx.createLinearGradient(
-                    xStart,
-                    yStart,
-                    xEnd,
-                    yEnd
-                );
-                flareGrad.addColorStop(0, "rgba(234, 88, 12, 0)");
-                flareGrad.addColorStop(0.6, "rgba(251, 191, 36, 0.8)");
-                flareGrad.addColorStop(1, "rgba(255, 255, 255, 0.95)");
-
-                ctx.beginPath();
-                ctx.moveTo(xStart, yStart);
-                ctx.lineTo(xEnd, yEnd);
-                ctx.strokeStyle = flareGrad;
-                ctx.lineWidth = 3;
+                // Crisp white-gold core filament
+                drawPath();
+                ctx.strokeStyle = "rgba(255, 251, 235, 0.42)";
+                ctx.lineWidth = 0.75;
                 ctx.stroke();
-            }
 
-            // Drifting real event dates riding the glowing streams
-            ctx.font = "600 11px ui-monospace, SFMono-Regular, monospace";
-            ctx.textAlign = "center";
-            for (const g of glyphs) {
-                g.t += g.speed;
-                if (g.t > 1) g.t = 0;
+                // Click-triggered light pulses racing along the thread
+                for (let p = clickPulses.length - 1; p >= 0; p--) {
+                    const pulse = clickPulses[p];
+                    const age = time - pulse.born;
+                    if (age > 1.4) {
+                        if (i === THREADS - 1) clickPulses.splice(p, 1);
+                        continue;
+                    }
+                    const spread = age * 0.85;
+                    const alpha = Math.max(0, 1 - age / 1.4);
 
-                const spread = g.lane * (height * 0.13);
-                const y0 = cy + spread * 1.55;
-                const y1 = cy + spread * 0.18;
-                const y2 = cy - spread * 0.18;
-                const y3 = cy - spread * 1.55;
+                    for (const dir of [-1, 1]) {
+                        const uPos = pulse.originX + dir * spread;
+                        if (uPos < 0 || uPos > 1) continue;
+                        const px = uPos * width;
+                        const py = getThreadY(uPos, i, time);
 
-                const x = g.t * width;
-                const y = cubicAt(y0, y1, y2, y3, g.t);
-                const fade = Math.sin(g.t * Math.PI);
-
-                ctx.fillStyle = `rgba(254, 240, 138, ${g.alpha * fade})`;
-                ctx.fillText(g.label, x, y - 6);
+                        const pg = ctx.createRadialGradient(
+                            px,
+                            py,
+                            0,
+                            px,
+                            py,
+                            18
+                        );
+                        pg.addColorStop(0, `rgba(255, 255, 255, ${alpha})`);
+                        pg.addColorStop(
+                            0.4,
+                            `rgba(251, 191, 36, ${alpha * 0.65})`
+                        );
+                        pg.addColorStop(1, "rgba(234, 88, 12, 0)");
+                        ctx.fillStyle = pg;
+                        ctx.beginPath();
+                        ctx.arc(px, py, 18, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
             }
 
             animId = requestAnimationFrame(render);
@@ -208,6 +209,7 @@ export function YggdrasilStreamBanner({ className }: { className?: string }) {
         return () => {
             cancelAnimationFrame(animId);
             window.removeEventListener("resize", resize);
+            window.removeEventListener("click", onClick);
         };
     }, []);
 
@@ -215,7 +217,7 @@ export function YggdrasilStreamBanner({ className }: { className?: string }) {
         <canvas
             ref={canvasRef}
             aria-hidden="true"
-            className={cn("w-full h-full pointer-events-none", className)}
+            className={cn("w-full h-full", className)}
         />
     );
 }

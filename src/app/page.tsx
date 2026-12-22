@@ -9,6 +9,7 @@ import { FiInstagram, FiYoutube } from "react-icons/fi";
 import { FaXTwitter } from "react-icons/fa6";
 import { ArrowRight, ChevronDown, Flame, Waves } from "lucide-react";
 import Clarity from "@microsoft/clarity";
+import { useRegattaTransition } from "@/components/regatta-transition";
 import {
     BlurText,
     CountUp,
@@ -61,6 +62,7 @@ const boatClasses = [
 ];
 
 export default function Home() {
+    const { launchRegattaTransition } = useRegattaTransition();
     const heroRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({
         target: heroRef,
@@ -150,8 +152,12 @@ export default function Home() {
                         <Magnet>
                             <a
                                 href="https://regatta.coepboatclub.com"
-                                target="_blank"
-                                rel="noopener noreferrer"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    launchRegattaTransition(
+                                        "https://regatta.coepboatclub.com"
+                                    );
+                                }}
                                 className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 border border-white/25 backdrop-blur-md text-white font-semibold text-sm md:text-base hover:bg-white/20 transition"
                             >
                                 <Waves className="w-4 h-4 text-amber-300" />
