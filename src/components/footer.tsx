@@ -161,12 +161,12 @@ export default function Footer() {
             <div className="py-4 text-center text-xs md:text-sm text-slate-500 dark:text-slate-400 bg-amber-950/5 dark:bg-black/60">
                 Developed by{" "}
                 <a
-                    href="https://github.com/Payalcoep"
+                    href="https://github.com/kartikeydhale18"
                     className="text-amber-700 dark:text-amber-400 underline hover:opacity-80 transition"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    Payal Kotkar (Web Head)
+                    Kartikey Dhale (Web Head)
                 </a>{" "}
                 • © 2026 COEP Tech Boat Club • Forge In Legacy
             </div>

@@ -251,7 +251,7 @@ export default function Committee() {
                                         <p className="text-xs font-semibold uppercase tracking-widest text-amber-700 dark:text-amber-400 text-center px-3">
                                             {F.post}
                                         </p>
-                                        <div className="flex flex-row gap-3 mt-1">
+                                        <div className="flex flex-row justify-center gap-3 mt-1">
                                             {F.linkedin && (
                                                 <motion.a
                                                     whileHover={{ scale: 1.2, y: -2 }}
