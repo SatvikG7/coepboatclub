@@ -19,7 +19,7 @@ const Faculty = [
         img_path: "bhirud_sir.jpg",
         mail: "vc.coeptech@coeptech.ac.in",
     },
-    
+
     {
         name: "Dr. V. K. Haribhakta",
         post: "Vice-President",
@@ -69,7 +69,7 @@ const Faculty = [
         img_path: "faculty_advisor_3.png",
         mail: "mbb.mech@coeptech.ac.in",
     },
-    
+
     {
         name: "Dr. A. N. Deshpande",
         post: "Faculty Advisor",
@@ -92,8 +92,8 @@ const BMC = [
         post: "Regatta Secretary",
         mail: "sanketkhedkar9767@gmail.com",
         img_path: "regatta_secretary.jpg",
-        linkedin:"https://www.linkedin.com/in/sanket-khedkar-55b156325?utm_source=share_via&utm_content=profile&utm_medium=member_android",
-        instagram:"https://www.instagram.com/_khedkarsanket_?rpxt=MWNlZ2RlazQ0NG9tZA=="
+        linkedin: "https://www.linkedin.com/in/sanket-khedkar-55b156325?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+        instagram: "https://www.instagram.com/_khedkarsanket_?rpxt=MWNlZ2RlazQ0NG9tZA=="
     },
 
     {
@@ -109,7 +109,7 @@ const BMC = [
         post: "Punting Secretary",
         mail: "athanikarks23.rai@coeptech.ac.in",
         img_path: "punting_secretary.jpg",
-        
+
     },
     {
         name: "Tejas Pawar ",
@@ -121,7 +121,7 @@ const BMC = [
         name: "Yash Ekhande",
         post: "Jalmaitri Secretary ",
         mail: "ekhandeys23.comp@coeptech.ac.in",
-        img_path: "JM_sec.png",
+        img_path: "JM_sec.PNG",
         linkedin: "https://www.linkedin.com/in/yash-ekhande-84296827b?utm_source=share_via&utm_content=profile&utm_medium=member_ios",
         instagram: "https://www.instagram.com/ekhandeyashh?jplx=MTVsdmN4ZzB4aHM4cA%3D%3D&utm_source=qr",
     },

@@ -1,7 +1,7 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import {
     AnimatePresence,
     animate,
@@ -175,6 +175,17 @@ const galleryData: GalleryAlbum[] = [
 
 const FILTERS = ["All", "Regatta", "Events", "Sports", "Jalmaitri"] as const;
 
+function getOptimizedGallerySrc(
+    src: string,
+    variant: "thumb" | "full"
+): string {
+    if (!src.startsWith("/assets/") || src.startsWith("/assets/gallery-opt/")) {
+        return src;
+    }
+    const rel = src.slice("/assets/".length).replace(/\.[^/.]+$/, ".webp");
+    return `/assets/gallery-opt/${variant}/${rel}`;
+}
+
 interface LightboxState {
     albumTitle: string;
     images: string[];
@@ -298,6 +309,21 @@ export default function Gallery() {
         window.addEventListener("keydown", onKey);
         return () => window.removeEventListener("keydown", onKey);
     }, [lightbox, stepLightbox]);
+
+    // Preload adjacent lightbox images so next/prev feels instant
+    useEffect(() => {
+        if (!lightbox || lightbox.images.length <= 1) return;
+        const total = lightbox.images.length;
+        const preloadIndices = [
+            (lightbox.index + 1) % total,
+            (lightbox.index - 1 + total) % total,
+        ];
+        preloadIndices.forEach((i) => {
+            const img = new window.Image();
+            img.decoding = "async";
+            img.src = getOptimizedGallerySrc(lightbox.images[i], "full");
+        });
+    }, [lightbox]);
 
     return (
         <div className="min-h-screen py-14 overflow-x-hidden">
@@ -454,7 +480,6 @@ export default function Gallery() {
                                             return (
                                                 <motion.div
                                                     key={image}
-                                                    layout
                                                     initial={{
                                                         opacity: 0,
                                                         y: 20,
@@ -496,11 +521,19 @@ export default function Gallery() {
                                                             : ""
                                                     )}
                                                 >
-                                                    <img
-                                                        src={image}
-                                                        loading="lazy"
+                                                    <GalleryImage
+                                                        src={getOptimizedGallerySrc(
+                                                            image,
+                                                            "thumb"
+                                                        )}
                                                         alt={`${album.title} - ${idx + 1}`}
-                                                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                                                        sizes={
+                                                            isHero
+                                                                ? "(max-width: 768px) 100vw, 50vw"
+                                                                : "(max-width: 768px) 50vw, 25vw"
+                                                        }
+                                                        loading="lazy"
+                                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
                                                     />
                                                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                                                 </motion.div>
@@ -564,15 +597,13 @@ export default function Gallery() {
                             onClick={(e) => e.stopPropagation()}
                             className="flex flex-col items-center gap-3 max-w-[90vw]"
                         >
-                            <motion.img
+                            <LightboxImage
                                 key={lightbox.images[lightbox.index]}
-                                initial={{ scale: 0.94, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                                exit={{ scale: 0.94, opacity: 0 }}
-                                transition={{ duration: 0.25, ease: FORGE_EASE }}
-                                src={lightbox.images[lightbox.index]}
+                                src={getOptimizedGallerySrc(
+                                    lightbox.images[lightbox.index],
+                                    "full"
+                                )}
                                 alt={`${lightbox.albumTitle} - ${lightbox.index + 1}`}
-                                className="max-h-[82vh] max-w-[88vw] rounded-2xl shadow-2xl border border-amber-400/30 object-contain"
                             />
                             <p className="text-sm font-serif text-amber-300">
                                 {lightbox.albumTitle} • {lightbox.index + 1} /{" "}
@@ -629,11 +660,14 @@ function FannedStageCard({
                         : "border-white/15 shadow-black/50"
                 )}
             >
-                <img
-                    src={album.images[0]}
+                <GalleryImage
+                    src={getOptimizedGallerySrc(album.images[0], "thumb")}
                     alt={album.title}
+                    sizes="(max-width: 640px) 256px, (max-width: 768px) 288px, 320px"
+                    priority={isCenter}
+                    loading={Math.abs(offset) <= 1 ? "eager" : "lazy"}
                     draggable={false}
-                    className="w-full h-full object-cover pointer-events-none transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover pointer-events-none transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
                 {isCenter && (
@@ -657,6 +691,90 @@ function FannedStageCard({
                     )}
                 </div>
             </motion.div>
+        </motion.div>
+    );
+}
+
+function GalleryImage({
+    src,
+    alt,
+    sizes,
+    priority = false,
+    loading = "lazy",
+    draggable = false,
+    className,
+}: {
+    src: string;
+    alt: string;
+    sizes: string;
+    priority?: boolean;
+    loading?: "eager" | "lazy";
+    draggable?: boolean;
+    className?: string;
+}) {
+    const [loaded, setLoaded] = useState(false);
+
+    return (
+        <>
+            {!loaded && (
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 animate-pulse bg-gradient-to-br from-slate-200 via-slate-100 to-slate-200 dark:from-slate-800/80 dark:via-slate-900/80 dark:to-slate-800/80"
+                />
+            )}
+            <Image
+                src={src}
+                alt={alt}
+                fill
+                unoptimized
+                sizes={sizes}
+                priority={priority}
+                {...(!priority ? { loading } : {})}
+                decoding="async"
+                draggable={draggable}
+                onLoad={() => setLoaded(true)}
+                className={cn(
+                    className,
+                    "transition-opacity duration-300",
+                    loaded ? "opacity-100" : "opacity-0"
+                )}
+            />
+        </>
+    );
+}
+
+function LightboxImage({ src, alt }: { src: string; alt: string }) {
+    const [loaded, setLoaded] = useState(false);
+
+    return (
+        <motion.div
+            initial={{ scale: 0.94, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.94, opacity: 0 }}
+            transition={{ duration: 0.25, ease: FORGE_EASE }}
+            className="relative flex items-center justify-center min-h-[200px] min-w-[200px]"
+        >
+            {!loaded && (
+                <div
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-2xl animate-pulse bg-slate-800/70"
+                />
+            )}
+            <Image
+                src={src}
+                alt={alt}
+                width={1920}
+                height={1280}
+                unoptimized
+                priority
+                decoding="async"
+                sizes="90vw"
+                onLoad={() => setLoaded(true)}
+                className={cn(
+                    "w-auto h-auto max-h-[82vh] max-w-[88vw] rounded-2xl shadow-2xl border border-amber-400/30 object-contain transition-opacity duration-200",
+                    loaded ? "opacity-100" : "opacity-0"
+                )}
+            />
         </motion.div>
     );
 }
